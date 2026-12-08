@@ -19,18 +19,25 @@ public class BookService {
     private BookRepository bookRepository;
 
     @Transactional
-    public BookDTO.BookResponse createBook(
-            BookDTO.BookCreateRequest request) {
+    public BookDTO.Response createBook(
+            BookDTO.Request request) {
 
-        Book book = request.toEntity();
+        Book book = Book.builder()
+                .title(request.getTitle())
+                .author(request.getAuthor())
+                .isbn(request.getIsbn())
+                .price(request.getPrice())
+                .publishDate(request.getPublishDate())
+                .build();
+
         Book savedBook = bookRepository.save(book);
 
-        return new BookDTO.BookResponse().fromEntity(savedBook);
+        return new BookDTO.Response().fromEntity(savedBook);
     }
 
-    public BookDTO.BookResponse updateBook(
+    public BookDTO.Response updateBook(
             Long id,
-            BookDTO.BookUpdateRequest request) {
+            BookDTO.Request request) {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("해당 도서 ID가 없습니다."));
 
@@ -52,7 +59,7 @@ public class BookService {
 
         Book savedBook = bookRepository.save(book);
 
-        return new BookDTO.BookResponse().fromEntity(savedBook);
+        return new BookDTO.Response().fromEntity(savedBook);
     }
 
     @Transactional
@@ -63,31 +70,31 @@ public class BookService {
         bookRepository.delete(book);
     }
 
-    public BookDTO.BookResponse getBookById(Long id) {
+    public BookDTO.Response getBookById(Long id) {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("해당 도서 ID가 없습니다."));
 
-        return BookDTO.BookResponse.fromEntity(book);
+        return BookDTO.Response.fromEntity(book);
     }
 
-    public BookDTO.BookResponse getBookByIsbn(String isbn) {
+    public BookDTO.Response getBookByIsbn(String isbn) {
         Book book = bookRepository.findByIsbn(isbn)
                 .orElseThrow(() -> new BusinessException("해당 도서 ISBN이 없습니다."));
 
-        return BookDTO.BookResponse.fromEntity(book);
+        return BookDTO.Response.fromEntity(book);
     }
 
-    public List<BookDTO.BookResponse> getBooksByAuthor(String author) {
-        return bookRepository.findByAuthor(author)
+    public List<BookDTO.Response> getBooksByAuthor(String author) {
+        return bookRepository.findByAuthorContainingIgnoreCase(author)
                 .stream()
-                .map(BookDTO.BookResponse::fromEntity)
+                .map(BookDTO.Response::fromEntity)
                 .toList();
     }
 
-    public List<BookDTO.BookResponse> getAllBooks() {
+    public List<BookDTO.Response> getAllBooks() {
         return bookRepository.findAll()
                 .stream()
-                .map(BookDTO.BookResponse::fromEntity)
+                .map(BookDTO.Response::fromEntity)
                 .toList();
     }
 }

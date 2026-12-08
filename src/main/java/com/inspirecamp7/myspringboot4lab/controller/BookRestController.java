@@ -18,19 +18,19 @@ public class BookRestController {
 
     // 1. 새 도서 등록
     @PostMapping
-    public ResponseEntity<BookDTO.BookResponse> createBook(
-            @Valid @RequestBody BookDTO.BookCreateRequest request) {
+    public ResponseEntity<BookDTO.Response> createBook(
+            @Valid @RequestBody BookDTO.Request request) {
 
-        BookDTO.BookResponse savedBook = bookService.createBook(request);
+        BookDTO.Response savedBook = bookService.createBook(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBook);
     }
 
     // 2. 모든 도서 조회
     @GetMapping
-    public ResponseEntity<List<BookDTO.BookResponse>> getAllBooks() {
+    public ResponseEntity<List<BookDTO.Response>> getAllBooks() {
 
-        List<BookDTO.BookResponse> books = bookService.getAllBooks();
+        List<BookDTO.Response> books = bookService.getAllBooks();
 
         return ResponseEntity.ok(books);
     }
@@ -38,10 +38,10 @@ public class BookRestController {
     // 3. ID로 특정 도서 조회
     // Optional의 map()과 orElse() 사용
     @GetMapping("/{id}")
-    public ResponseEntity<BookDTO.BookResponse> getBookById(
+    public ResponseEntity<BookDTO.Response> getBookById(
             @PathVariable Long id) {
 
-        BookDTO.BookResponse book = bookService.getBookById(id);
+        BookDTO.Response book = bookService.getBookById(id);
 
         return ResponseEntity.ok(book);
     }
@@ -49,31 +49,31 @@ public class BookRestController {
     // 4. ISBN으로 도서 조회
     // BusinessException과 DefaultExceptionAdvice 사용
     @GetMapping("/isbn/{isbn}")
-    public ResponseEntity<BookDTO.BookResponse> getBookByIsbn(
-            @PathVariable String isbn) {
+    public ResponseEntity<BookDTO.Response> getBookByIsbn(
+            @RequestParam String isbn) {
 
-        BookDTO.BookResponse book = bookService.getBookByIsbn(isbn);
+        BookDTO.Response book = bookService.getBookByIsbn(isbn);
 
         return ResponseEntity.ok(book);
     }
 
     // 5. 저자명으로 도서 조회
-    @GetMapping("/author/{author}")
-    public ResponseEntity<List<BookDTO.BookResponse>> getBooksByAuthor(
-            @PathVariable String author) {
+    @GetMapping("/search/author")
+    public ResponseEntity<List<BookDTO.Response>> getBooksByAuthor(
+            @RequestParam("author") String author) {
 
-        List<BookDTO.BookResponse> books = bookService.getBooksByAuthor(author);
+        List<BookDTO.Response> books = bookService.getBooksByAuthor(author);
 
         return ResponseEntity.ok(books);
     }
 
     // 6. 도서 정보 수정
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO.BookResponse> updateBook(
+    public ResponseEntity<BookDTO.Response> updateBook(
             @PathVariable Long id,
-            @Valid @RequestBody BookDTO.BookUpdateRequest request) {
+            @Valid @RequestBody BookDTO.Request request) {
 
-        BookDTO.BookResponse updatedBook = bookService.updateBook(id, request);
+        BookDTO.Response updatedBook = bookService.updateBook(id, request);
 
         return ResponseEntity.ok(updatedBook);
     }

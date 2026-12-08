@@ -1,15 +1,8 @@
 package com.inspirecamp7.myspringboot4lab.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -18,6 +11,8 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Book {
 
     @Id
@@ -34,4 +29,9 @@ public class Book {
     private LocalDate publishDate;
 
     private Integer price;
+
+    @OneToOne(fetch = FetchType.LAZY,
+            mappedBy = "book",
+            cascade = CascadeType.ALL)
+    private BookDetail bookDetail;
 }
